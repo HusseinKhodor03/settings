@@ -22,16 +22,3 @@ alias nu="npm uninstall"
 
 # Load Powerlevel10k config if available
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/opt/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-elif [[ -f "/opt/anaconda3/etc/profile.d/conda.sh" ]]; then
-    source "/opt/anaconda3/etc/profile.d/conda.sh"
-else
-    export PATH="/opt/anaconda3/bin:$PATH"
-fi
-unset __conda_setup
-# <<< conda initialize <<<
