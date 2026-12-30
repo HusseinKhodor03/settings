@@ -1,8 +1,15 @@
 # Disable macOS shell session saving
 export SHELL_SESSIONS_DISABLE=1
 
-# Load Homebrew
-/opt/homebrew/bin/brew &>/dev/null && eval "$(/opt/homebrew/bin/brew shellenv)"
-
-# Ensure Homebrew packages are preferred over system defaults
-export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+# Load Homebrew on Apple Silicon
+_brew_prefix=/opt/homebrew
+# Prepend /usr/bin only for brew so shellenv emits output even when Homebrew leads PATH.
+if [[ -x "$_brew_prefix/bin/brew" ]] &&
+   [[ ${HOMEBREW_PREFIX:-} != "$_brew_prefix" ||
+      "$PATH:" != "$_brew_prefix/bin:$_brew_prefix/sbin:"* ]] &&
+   _brew_env=$(PATH="/usr/bin:$PATH" "$_brew_prefix/bin/brew" shellenv zsh) &&
+   [[ -n $_brew_env ]]; then
+  path=("${(@)path:#$_brew_prefix/(bin|sbin)}")
+  eval "$_brew_env"
+fi
+unset _brew_prefix _brew_env
