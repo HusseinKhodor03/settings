@@ -4,6 +4,7 @@
 [core]
 	editor = code --wait
 	autocrlf = input
+	pager = delta
 [init]
 	defaultBranch = main
 [filter "lfs"]
@@ -11,3 +12,10 @@
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	dark = true
+	line-numbers = true
+	side-by-side = true
